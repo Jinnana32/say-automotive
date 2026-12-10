@@ -38,6 +38,7 @@ function buildJobOrder(
     historicalRecordedAt: null,
     assignedMechanicCount: 1,
     billableTotal: 2400,
+    discount: 0,
     pendingApprovalCount: 0,
     pendingApprovalTotal: 0,
     mileageIn: 12000,

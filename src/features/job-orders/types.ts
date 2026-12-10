@@ -112,6 +112,7 @@ export type JobOrderMechanicAssignment = {
 };
 
 export type JobOrderDetail = JobOrderListItem & {
+  discount: number;
   mileageIn: number | null;
   mileageOut: number | null;
   customerConcern: string | null;

@@ -190,6 +190,7 @@ export function mapJobOrderDetail(params: {
   return mapJobOrderDetailCapabilities(
     {
       ...listItem,
+      discount: params.row.discount,
       mileageIn: params.row.mileage_in,
       mileageOut: params.row.mileage_out,
       customerConcern: params.row.customer_concern,

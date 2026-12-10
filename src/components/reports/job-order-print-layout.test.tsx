@@ -34,6 +34,7 @@ const documentFixture: JobOrderPrintDocument = {
     historicalRecordedAt: null,
     assignedMechanicCount: 1,
     billableTotal: 2700,
+    discount: 0,
     pendingApprovalCount: 0,
     pendingApprovalTotal: 0,
     canDelete: false,

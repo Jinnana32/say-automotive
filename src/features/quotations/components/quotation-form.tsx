@@ -251,7 +251,7 @@ export function QuotationForm({
               </CardTitle>
               <CardDescription>
                 {mode === "revise"
-                  ? "Updates save to both the customer quotation and the linked job order. Discount and tax apply to the quotation document; final invoice amounts may differ."
+                  ? "Updates save to both the customer quotation and the linked job order. Quotation discount carries into the job order and the next invoice."
                   : "Quotations are estimates only. They should not touch inventory until approval and later job-order usage."}
               </CardDescription>
             </CardHeader>

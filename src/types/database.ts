@@ -1041,6 +1041,7 @@ export type Database = {
           is_historical: boolean;
           service_date: string | null;
           historical_recorded_at: string | null;
+          discount: number;
           created_by: string | null;
           created_at: string;
           updated_at: string;
@@ -1065,6 +1066,7 @@ export type Database = {
           is_historical?: boolean;
           service_date?: string | null;
           historical_recorded_at?: string | null;
+          discount?: number;
           created_by?: string | null;
           created_at?: string;
           updated_at?: string;
