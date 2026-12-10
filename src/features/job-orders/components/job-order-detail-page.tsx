@@ -318,13 +318,23 @@ export function JobOrderDetailPage({
         billing={
           <SectionCard
             title="Billing snapshot"
-            description="Invoice readiness is based on actual approved work items, not the original estimate."
+            description="Billable total is from approved work items. Quotation discount is stored on this job order and applied when the invoice is generated."
           >
             <div className="space-y-4">
-              <MetricGrid className="grid-cols-1 md:grid-cols-1 lg:grid-cols-3 xl:grid-cols-3">
+              <MetricGrid className="grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4">
                 <StatCard
                   title="Billable total"
                   value={formatCurrency(jobOrder.billableTotal)}
+                  description="Approved line items"
+                />
+                <StatCard
+                  title="Discount"
+                  value={formatCurrency(jobOrder.discount)}
+                  description={
+                    jobOrder.discount > 0
+                      ? 'From quotation; applied on invoice'
+                      : 'No discount on this job order'
+                  }
                 />
                 <StatCard
                   title="Pending extras"

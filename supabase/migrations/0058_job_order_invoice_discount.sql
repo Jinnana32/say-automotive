@@ -3,6 +3,11 @@
 alter table public.job_orders
   add column if not exists discount numeric(14,4);
 
+-- Backfill must not re-validate legacy customer/vehicle pairs; some historical
+-- job orders fail ensure_job_order_branch_consistency on any UPDATE.
+alter table public.job_orders
+  disable trigger ensure_job_order_branch_consistency;
+
 update public.job_orders as jo
 set discount = coalesce(q.discount, 0)
 from public.quotations as q
@@ -12,6 +17,9 @@ where jo.quotation_id = q.id
 update public.job_orders
 set discount = 0
 where discount is null;
+
+alter table public.job_orders
+  enable trigger ensure_job_order_branch_consistency;
 
 alter table public.job_orders
   alter column discount set default 0,
